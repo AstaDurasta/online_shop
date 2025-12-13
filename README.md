@@ -22,7 +22,7 @@
 ### 1. Клонирование репозитория
 
 ```bash
-git clone [<repository_url>](https://github.com/AstaDurasta/online_shop.git)
+git clone <https://github.com/AstaDurasta/online_shop.git>
 cd online_shop
 ```
 
