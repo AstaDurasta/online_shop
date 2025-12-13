@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+{% block title %}
+Доставки
+{% endblock title %}
+{% block content %}
+    <div class="content">
+        <div class="orders">
+            <h2>Доставки</h2>
+            {% if order_list %}
+                {% for order in order_list %}
+                    <div class="order_block"> 
+                        <div class="img_block">                            
+                            {% if order.status == "transit" %}
+                            <h4 class="status transit">В ПУТИ</h4>
+                            {% elif order.status == "complete" %}
+                            <h4 class="status complete">ДОСТАВЛЕН</h4>
+                            {% elif order.status == "created" %}
+                            <h4 class="status created">ОФОРМЛЕН</h4>
+                            {% endif %}
+                            <img src="{{ order.product.image.url }}">
+                        </div>
+                        <div class="info_block">
+                            <h3 class="product_name">{{ order.product.name }}</h3>   
+                            <p>Цвет: {{ order.product.color.color }}</p>
+                            <p>Размер: {{ order.product.size.size }}</p>            
+                            <h4 class="price">Цена:{{ order.product.price }} ₽</h4>
+                            <p>Создан: {{ order.datetime_created }} </p>
+                            <p>Изменен: {{ order.datetime_updated }} </p>
+                        </div>
+                    </div>
+                    <hr>
+                {% endfor %}
+            {% else %}
+                <h4>У вас пока нет заказов.</h4>
+                <a href="{% url 'catalog' %}" class="button">Посмотреть товары</a>
+            {% endif%}
+        </div>
+    </div>
+{% endblock content %}

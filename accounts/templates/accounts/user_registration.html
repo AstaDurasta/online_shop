@@ -1,0 +1,19 @@
+{% extends 'core/base.html' %}
+{% block title %}
+Регистрация на сайте
+{% endblock title %}
+{% block content %}
+<form method="POST" class="login_form">
+    {% csrf_token %} 
+    <h2>Регистрация на сайте</h2>
+    <p>Используйте следующую форму для регистрации на сайте:</p> 
+    {% for field in form %}
+        {{ field.label_tag }}
+        {{ field }}
+        {% for error in field.errors %}
+            <p class="error">{{ error }}</p>
+        {% endfor %}
+    {% endfor %}
+    <input type="submit" value="Зарегистрироваться" class="button"> 
+</form>
+{% endblock content %}

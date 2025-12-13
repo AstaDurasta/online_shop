@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+{% block title %}
+Вход на сайт
+{% endblock title %}
+{% block content %}
+<form method="POST" class="login_form">
+    {% csrf_token %} 
+    <h2>Вход на сайт</h2>
+    <p>Используйте следующую форму для входа на сайт:</p>  
+    {% if form.errors %}
+    <p class="error">* Пожалуйста, введите правильные имя пользователя и пароль. Оба поля могут быть чувствительны к регистру.</p>  
+    {% endif %} 
+    <div>
+        <label for="id_username">Ваш логин:</label>
+        {{ form.username }}
+    </div>
+    <div>
+        <label for="id_password">Ваш пароль:</label>
+        {{ form.password }}
+    </div>   
+    <input type="submit" value="Войти на сайт"  class="button">
+    <a href="{% url 'password_reset' %}" class="button">Забыли пароль?</a>   
+</form>
+{% endblock content %}

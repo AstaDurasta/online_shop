@@ -1,0 +1,27 @@
+{% extends 'core/base.html' %}
+{% block title %}
+Каталог
+{% endblock title %}
+{% block content %}
+    <div class="content">
+        <form class="filter_form">
+            {{product_filter_form}}
+             <div>
+                <input type="submit" value="Применить" class="button">
+            </div>
+        </form>
+        {% if product_list %}
+        {% for product in product_list %}
+            <div class="product_card">
+                <img src="{{ product.image.url }}">               
+                <h3>{{ product.price }} ₽</h3>
+                <h4>{{ product.name }}</h4>
+                <a href="{{ product.get_absolute_url }}" class="button"> Подробнее </a>
+            </div>
+        {% endfor %}
+        {% else %}
+            <h4>Таких товаров пока нет, но они скоро появятся.</h4>
+            <a href="{% url 'catalog' %}" class="button_catalog">Посмотреть товары</a>
+        {% endif%}
+    </div>
+{% endblock content %}

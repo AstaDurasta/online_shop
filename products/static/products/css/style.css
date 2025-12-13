@@ -1,0 +1,137 @@
+.content
+{
+    width: 75%;
+    margin: 20px auto;
+    font-family: 'Courier New', Courier, monospace;
+}
+.content .product_card
+{
+    display: inline-block;
+    width: 22%;
+    margin: 20px 1%;
+    padding: 5px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    background-color: rgb(31, 31, 31);
+    box-shadow: 0 0 20px #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+    transition: 1s;
+}
+.content .product_card:hover
+{
+    transform: scale(0.9);
+}
+
+.content .product_card img
+{
+    width: 90%;
+    margin: 0 5%;
+    border-radius: 10px;
+}
+.content .product_card h3{
+    text-align: center;
+    color: #ffce3e;
+    margin: 5px;
+}
+.content .product_card h4{
+    font-size: 16px;
+    text-align: center;
+    margin: 5px;
+}
+.content .product_card .button, .product_block .button, .filter_form .button, .button_catalog
+{
+    display: block;
+    width: 60%;
+    margin: 10px auto;
+    background-color: #ffce3e;
+    color: #000000;
+    padding: 10px 5px;
+    border-radius: 5px;
+    border: none;
+    text-align: center;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 1s;
+    text-decoration: none;
+}
+.content .product_card .button:hover, .product_block .button:hover, .filter_form .button:hover, .button_catalog:hover
+{
+    box-shadow: 0 0 20px #ffffff;
+}
+
+.product_block
+{
+    width: 60%;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: rgb(52, 52, 52);
+    border-radius: 20px;
+    box-shadow: 0 0 30px #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+}
+.product_block img
+{
+    display: inline-block;
+    width: 30%;
+    vertical-align: top;
+    border-radius: 20px;
+    margin: 20px;
+    background-color: rgb(52, 52, 52);
+    transition: 1s;
+}
+.product_block img:hover
+{
+    transform: scale(1.8);
+}
+
+.product_block .info
+{
+    display: inline-block;
+    width: 60%;
+    margin: 0 auto;
+}
+.product_block .info h2{
+    color: #ffce3e;
+}
+.product_block .info h3{
+    color: #376f9f;
+    font-size: 28px;
+}
+.product_block .info span
+{
+    font-weight: normal;
+}
+
+.product_block select
+{
+    width: 20%;
+    padding: 5px;
+    outline: none;
+    border: none;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.filter_form
+{
+    background-color: rgb(52, 52, 52);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.filter_form div
+{
+    display: inline-block;
+    width: 23%;
+} 
+.filter_form select
+{
+    width: 55%;
+    padding: 5px;
+    outline: none;
+    border: none;
+    border-radius: 5px;
+    font-family: 'Courier New', Courier, monospace;
+}
+

@@ -1,0 +1,44 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}
+Корзина
+{% endblock title %}
+{% block content %}
+    <div class="content">
+        <form method="POST" class="orders">
+            <h2>Корзина</h2>
+            {%csrf_token%}
+            {% if is_birthday %}
+                <img src="{% static 'accounts/img/Happy Birthday! Мы дарим скидку 15 %.png' %}" class="banner">
+            {% endif %}
+
+            {% if order_list %}
+            {% for order in order_list %}
+                <div class="order_block">
+                    <div class="img_block">
+                        <img src="{{ order.product.image.url }}">
+                    </div>
+                    <div class="info_block">
+                        <h3 class="product_name">{{ order.product.name }}</h3>   
+                        <p>Цвет: {{ order.product.color.color }}</p>
+                        <p>Размер: {{ order.product.size.size }}</p> 
+                        <h4 class="price">Цена: {{ order.product.price }} ₽</h4>                        
+                        <a href="{% url 'delete_order_from_cart' order.id%}" class="button">Удалить</a>
+                    </div>
+                </div>
+            {% endfor %}
+            <h2 class="price">Итого: {{ total }} ₽</h2>
+            <hr>
+            <h2>Доставка</h2>
+            <p>Получатель: {{ name }}</p>
+            <p>Номер телефона: {{ telephone }}</p>
+            <p>Адрес доставки: {{ address }}</p>
+            <p>Оплата: при получении</p>
+            <input type="submit" value="Заказать" class="button">
+            {% else %}
+                <h4>Вы пока ничего не добавили в корзину.</h4>
+                <a href="{% url 'catalog' %}" class="button">Посмотреть товары</a>
+            {% endif%}
+        </form>
+    </div>
+{% endblock content %}
